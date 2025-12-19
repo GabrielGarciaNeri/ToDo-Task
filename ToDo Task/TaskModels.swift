@@ -9,7 +9,7 @@ struct TaskItem: Identifiable, Hashable {
 }
 
 struct TaskGroup: Identifiable, Hashable {
-    let id: UUID
+    let id = UUID()
     var title: String
     var symbolName: String
     var tasks: [TaskItem]
@@ -20,12 +20,12 @@ struct TaskGroup: Identifiable, Hashable {
 
 extension TaskGroup {
     static let sampleData: [TaskGroup] = [
-        TaskGroup(id: UUID(), title: "Groceries", symbolName: "storefront.circle.fill", tasks: [
+        TaskGroup( title: "Groceries", symbolName: "storefront.circle.fill", tasks: [
             TaskItem(title: "Buy eggs"),
             TaskItem(title: "Buy milk"),
             TaskItem(title: "Buy cheese")
         ]),
-        TaskGroup(id: UUID(), title: "Exercise", symbolName: "dumbbell.fill", tasks: [
+        TaskGroup( title: "Exercise", symbolName: "dumbbell.fill", tasks: [
             TaskItem(title: "Run 5km", isCompleted: true),
             TaskItem(title: "Do 30 minutes of yoga")
         ])
