@@ -1,6 +1,6 @@
 import Foundation
 
-struct TaskItem: Identifiable, Hashable {
+struct TaskItem: Identifiable, Hashable, Codable {
     let id = UUID()
     var title: String
     var isCompleted: Bool = false
@@ -8,7 +8,7 @@ struct TaskItem: Identifiable, Hashable {
     
 }
 
-struct TaskGroup: Identifiable, Hashable {
+struct TaskGroup: Identifiable, Hashable, Codable {
     let id = UUID()
     var title: String
     var symbolName: String

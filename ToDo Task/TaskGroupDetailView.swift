@@ -5,36 +5,40 @@ struct TaskGroupDetailView: View {
     @Environment(\.horizontalSizeClass) var sizeClass
     
     var body: some View {
-        VStack{
-            
-            if sizeClass == .regular{
-                GroupStatsView(tasks: groups.tasks)
-                    .padding(.top)
-            }
-            
-            List{
-                ForEach($groups.tasks) { $task in
-                    HStack{
-                        Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle" )
-                            .foregroundStyle(task.isCompleted ? .cyan : .gray)
-                            .onTapGesture {
-                                withAnimation {
-                                    task.isCompleted.toggle()
+        List{
+            Section{
+                if sizeClass == .regular{
+                    GroupStatsView(tasks: groups.tasks)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color(.secondarySystemBackground))
+                }
+                
+                List{
+                    ForEach($groups.tasks) { $task in
+                        HStack{
+                            Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle" )
+                                .foregroundStyle(task.isCompleted ? .cyan : .gray)
+                                .onTapGesture {
+                                    withAnimation {
+                                        task.isCompleted.toggle()
+                                    }
                                 }
-                            }
-                        TextField("Task Title", text: $task.title)
-                            .strikethrough(task.isCompleted)
+                            TextField("Task Title", text: $task.title)
+                                .strikethrough(task.isCompleted)
+                        }
+                    }
+                    .onDelete { index in
+                        groups.tasks.remove(atOffsets: index)
                     }
                 }
-                .onDelete { index in
-                    groups.tasks.remove(atOffsets: index)
-                }
             }
-        }
-        .navigationTitle(groups.title)
-        .toolbar {
-            Button("Add Task"){
-                groups.tasks.append(TaskItem(title: ""))
+            .navigationTitle(groups.title)
+            .toolbar {
+                Button("Add Task"){
+                    withAnimation {
+                        groups.tasks.append(TaskItem(title: ""))
+                    }
+                }
             }
         }
     }
